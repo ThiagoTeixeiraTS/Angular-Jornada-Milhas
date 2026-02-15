@@ -1,0 +1,63 @@
+<form [formGroup]="viagemForm" (ngSubmit)="onSubmit()" class="main-container">
+  <div class="form-card">
+    <h2>Cadastro Jornada Milhas</h2>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nome Completo</mat-label>
+      <input matInput formControlName="nomeCompleto" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input matInput formControlName="email" type="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Estado de Destino</mat-label>
+      <mat-select formControlName="estadoDestino">
+        @for (estado of estados; track estado) {
+        <mat-option [value]="estado">{{ estado }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Data da Viagem</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="dataViagem" />
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="picker"
+      ></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-radio-group formControlName="tipoPassagem" color="primary">
+      <mat-radio-button [value]="1">Econômica</mat-radio-button>
+      <mat-radio-button [value]="2">Executiva</mat-radio-button>
+    </mat-radio-group>
+
+    <mat-checkbox formControlName="aceitaNotificacoes" color="primary">
+      Aceito receber notificações
+    </mat-checkbox>
+
+    <div class="actions">
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="viagemForm.invalid || isSaving"
+      >
+        @if (isSaving) {
+        <mat-spinner diameter="20" style="margin-right: 10px"></mat-spinner>
+        Salvando... } @else { Enviar Cadastro }
+      </button>
+
+      @if (isSaving) {
+      <div class="loading-overlay">
+        <mat-spinner></mat-spinner>
+        <p>Processando sua viagem...</p>
+      </div>
+      }
+    </div>
+  </div>
+</form>

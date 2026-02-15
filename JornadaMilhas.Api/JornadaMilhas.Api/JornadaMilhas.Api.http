@@ -1,0 +1,6 @@
+@JornadaMilhas.Api_HostAddress = http://localhost:5299
+
+GET {{JornadaMilhas.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
